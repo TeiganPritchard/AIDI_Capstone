@@ -1,0 +1,198 @@
+binary_compact_v1_cv3 #195 study/xgboost/compact_single_recovery_score/compact_v1_depth1/cal10%: combined=0.8707 macro F1=0.6896
+binary_compact_v1_cv3 #197 study/xgboost/compact_single_recovery_score/compact_v1_depth2/cal10%: combined=0.8702 macro F1=0.6899
+binary_compact_v1_cv3 #198 study/random_forest/compact_single_recovery_score/compact_v1_leaf5/cal10%: combined=0.8392 macro F1=0.6462
+binary_compact_v1_cv3 #200 study/random_forest/compact_single_recovery_score/compact_v1_leaf20/cal10%: combined=0.8611 macro F1=0.6760
+binary_compact_v1_cv3 #202 study/catboost/compact_single_recovery_score/compact_v1_depth3/cal10%: combined=0.8703 macro F1=0.6873
+binary_compact_v1_cv3 #204 study/catboost/compact_single_recovery_score/compact_v1_depth5/cal10%: combined=0.8699 macro F1=0.6885
+binary_compact_v1_cv3 #206 study/xgboost/compact_single_sleep_quality/compact_v1_depth1/cal10%: combined=0.8090 macro F1=0.6094
+binary_compact_v1_cv3 #208 study/xgboost/compact_single_sleep_quality/compact_v1_depth2/cal10%: combined=0.8087 macro F1=0.6091
+binary_compact_v1_cv3 #210 study/random_forest/compact_single_sleep_quality/compact_v1_leaf5/cal10%: combined=0.7768 macro F1=0.5712
+binary_compact_v1_cv3 #211 study/random_forest/compact_single_sleep_quality/compact_v1_leaf20/cal10%: combined=0.7984 macro F1=0.5922
+binary_compact_v1_cv3 #213 study/catboost/compact_single_sleep_quality/compact_v1_depth3/cal10%: combined=0.8110 macro F1=0.6088
+binary_compact_v1_cv3 #215 study/catboost/compact_single_sleep_quality/compact_v1_depth5/cal10%: combined=0.8099 macro F1=0.6041
+binary_compact_v1_cv3 #217 study/xgboost/compact_single_fatigue_index/compact_v1_depth1/cal10%: combined=0.7923 macro F1=0.6245
+binary_compact_v1_cv3 #218 study/xgboost/compact_single_fatigue_index/compact_v1_depth2/cal10%: combined=0.7937 macro F1=0.6282
+binary_compact_v1_cv3 #221 study/random_forest/compact_single_fatigue_index/compact_v1_leaf5/cal10%: combined=0.7599 macro F1=0.6019
+binary_compact_v1_cv3 #223 study/random_forest/compact_single_fatigue_index/compact_v1_leaf20/cal10%: combined=0.7876 macro F1=0.6179
+binary_compact_v1_cv3 #224 study/catboost/compact_single_fatigue_index/compact_v1_depth3/cal10%: combined=0.7951 macro F1=0.6280
+binary_compact_v1_cv3 #226 study/catboost/compact_single_fatigue_index/compact_v1_depth5/cal10%: combined=0.7956 macro F1=0.6285
+binary_compact_v1_cv3 #228 study/xgboost/compact_single_training_load/compact_v1_depth1/cal10%: combined=0.7673 macro F1=0.5895
+binary_compact_v1_cv3 #230 study/xgboost/compact_single_training_load/compact_v1_depth2/cal10%: combined=0.7691 macro F1=0.5917
+binary_compact_v1_cv3 #232 study/random_forest/compact_single_training_load/compact_v1_leaf5/cal10%: combined=0.7406 macro F1=0.5797
+binary_compact_v1_cv3 #234 study/random_forest/compact_single_training_load/compact_v1_leaf20/cal10%: combined=0.7573 macro F1=0.5831
+binary_compact_v1_cv3 #236 study/catboost/compact_single_training_load/compact_v1_depth3/cal10%: combined=0.7717 macro F1=0.5940
+binary_compact_v1_cv3 #238 study/catboost/compact_single_training_load/compact_v1_depth5/cal10%: combined=0.7714 macro F1=0.5924
+binary_compact_v1_cv3 #239 study/xgboost/compact_single_stress_level/compact_v1_depth1/cal10%: combined=0.6902 macro F1=0.5101
+binary_compact_v1_cv3 #241 study/xgboost/compact_single_stress_level/compact_v1_depth2/cal10%: combined=0.6895 macro F1=0.5052
+binary_compact_v1_cv3 #243 study/random_forest/compact_single_stress_level/compact_v1_leaf5/cal10%: combined=0.6744 macro F1=0.5068
+binary_compact_v1_cv3 #245 study/random_forest/compact_single_stress_level/compact_v1_leaf20/cal10%: combined=0.6842 macro F1=0.5029
+binary_compact_v1_cv3 #247 study/catboost/compact_single_stress_level/compact_v1_depth3/cal10%: combined=0.6894 macro F1=0.5084
+binary_compact_v1_cv3 #249 study/catboost/compact_single_stress_level/compact_v1_depth5/cal10%: combined=0.6906 macro F1=0.5067
+binary_compact_v1_cv3 #250 study/xgboost/compact_single_hydration_level/compact_v1_depth1/cal10%: combined=0.6865 macro F1=0.5002
+binary_compact_v1_cv3 #252 study/xgboost/compact_single_hydration_level/compact_v1_depth2/cal10%: combined=0.6890 macro F1=0.5002
+binary_compact_v1_cv3 #254 study/random_forest/compact_single_hydration_level/compact_v1_leaf5/cal10%: combined=0.6675 macro F1=0.4919
+binary_compact_v1_cv3 #256 study/random_forest/compact_single_hydration_level/compact_v1_leaf20/cal10%: combined=0.6868 macro F1=0.4992
+binary_compact_v1_cv3 #258 study/catboost/compact_single_hydration_level/compact_v1_depth3/cal10%: combined=0.6854 macro F1=0.4927
+binary_compact_v1_cv3 #260 study/catboost/compact_single_hydration_level/compact_v1_depth5/cal10%: combined=0.6845 macro F1=0.4929
+binary_compact_v1_cv3 #262 study/xgboost/compact_top2/compact_v1_depth1/cal10%: combined=0.8895 macro F1=0.7116
+binary_compact_v1_cv3 #263 study/xgboost/compact_top2/compact_v1_depth2/cal10%: combined=0.8901 macro F1=0.7094
+binary_compact_v1_cv3 #265 study/random_forest/compact_top2/compact_v1_leaf5/cal10%: combined=0.8752 macro F1=0.6922
+binary_compact_v1_cv3 #267 study/random_forest/compact_top2/compact_v1_leaf20/cal10%: combined=0.8854 macro F1=0.7029
+binary_compact_v1_cv3 #269 study/catboost/compact_top2/compact_v1_depth3/cal10%: combined=0.8889 macro F1=0.7107
+binary_compact_v1_cv3 #271 study/catboost/compact_top2/compact_v1_depth5/cal10%: combined=0.8880 macro F1=0.7042
+binary_compact_v1_cv3 #273 study/xgboost/compact_top3/compact_v1_depth1/cal10%: combined=0.8933 macro F1=0.7223
+binary_compact_v1_cv3 #275 study/xgboost/compact_top3/compact_v1_depth2/cal10%: combined=0.8938 macro F1=0.7192
+binary_compact_v1_cv3 #276 study/random_forest/compact_top3/compact_v1_leaf5/cal10%: combined=0.8827 macro F1=0.7055
+binary_compact_v1_cv3 #278 study/random_forest/compact_top3/compact_v1_leaf20/cal10%: combined=0.8880 macro F1=0.7075
+binary_compact_v1_cv3 #280 study/catboost/compact_top3/compact_v1_depth3/cal10%: combined=0.8928 macro F1=0.7191
+binary_compact_v1_cv3 #282 study/catboost/compact_top3/compact_v1_depth5/cal10%: combined=0.8921 macro F1=0.7131
+binary_compact_v1_cv3 #283 study/xgboost/compact_top4/compact_v1_depth1/cal10%: combined=0.8952 macro F1=0.7247
+binary_compact_v1_cv3 #285 study/xgboost/compact_top4/compact_v1_depth2/cal10%: combined=0.8969 macro F1=0.7207
+binary_compact_v1_cv3 #288 study/random_forest/compact_top4/compact_v1_leaf5/cal10%: combined=0.8848 macro F1=0.7106
+binary_compact_v1_cv3 #289 study/random_forest/compact_top4/compact_v1_leaf20/cal10%: combined=0.8886 macro F1=0.7087
+binary_compact_v1_cv3 #291 study/catboost/compact_top4/compact_v1_depth3/cal10%: combined=0.8966 macro F1=0.7251
+binary_compact_v1_cv3 #292 study/catboost/compact_top4/compact_v1_depth5/cal10%: combined=0.8959 macro F1=0.7219
+binary_compact_v1_cv3 #294 study/xgboost/compact_top5/compact_v1_depth1/cal10%: combined=0.8966 macro F1=0.7259
+binary_compact_v1_cv3 #296 study/xgboost/compact_top5/compact_v1_depth2/cal10%: combined=0.8997 macro F1=0.7314
+binary_compact_v1_cv3 #298 study/random_forest/compact_top5/compact_v1_leaf5/cal10%: combined=0.8861 macro F1=0.7142
+binary_compact_v1_cv3 #301 study/random_forest/compact_top5/compact_v1_leaf20/cal10%: combined=0.8890 macro F1=0.7096
+binary_compact_v1_cv3 #302 study/catboost/compact_top5/compact_v1_depth3/cal10%: combined=0.8984 macro F1=0.7209
+binary_compact_v1_cv3 #304 study/catboost/compact_top5/compact_v1_depth5/cal10%: combined=0.8975 macro F1=0.7249
+binary_compact_v1_cv3 #305 study/xgboost/core4/compact_v1_depth1/cal10%: combined=0.8852 macro F1=0.6970
+binary_compact_v1_cv3 #307 study/xgboost/core4/compact_v1_depth2/cal10%: combined=0.8896 macro F1=0.7026
+binary_compact_v1_cv3 #309 study/random_forest/core4/compact_v1_leaf5/cal10%: combined=0.8779 macro F1=0.6895
+binary_compact_v1_cv3 #311 study/random_forest/core4/compact_v1_leaf20/cal10%: combined=0.8792 macro F1=0.6937
+binary_compact_v1_cv3 #313 study/catboost/core4/compact_v1_depth3/cal10%: combined=0.8882 macro F1=0.6974
+binary_compact_v1_cv3 #315 study/catboost/core4/compact_v1_depth5/cal10%: combined=0.8878 macro F1=0.7060
+binary_compact_v1_cv3 #316 study/xgboost/core6/compact_v1_depth1/cal10%: combined=0.8994 macro F1=0.7303
+binary_compact_v1_cv3 #317 study/xgboost/core6/compact_v1_depth2/cal10%: combined=0.9031 macro F1=0.7326
+binary_compact_v1_cv3 #320 study/random_forest/core6/compact_v1_leaf5/cal10%: combined=0.8907 macro F1=0.7197
+binary_compact_v1_cv3 #322 study/random_forest/core6/compact_v1_leaf20/cal10%: combined=0.8935 macro F1=0.7190
+binary_compact_v1_cv3 #324 study/catboost/core6/compact_v1_depth3/cal10%: combined=0.9015 macro F1=0.7299
+binary_compact_v1_cv3 #326 study/catboost/core6/compact_v1_depth5/cal10%: combined=0.9014 macro F1=0.7293
+binary_compact_v1_cv3 #328 study/xgboost/physiology_workload/compact_v1_depth1/cal10%: combined=0.9013 macro F1=0.7238
+binary_compact_v1_cv3 #329 study/xgboost/physiology_workload/compact_v1_depth2/cal10%: combined=0.9056 macro F1=0.7346
+binary_compact_v1_cv3 #331 study/random_forest/physiology_workload/compact_v1_leaf5/cal10%: combined=0.8964 macro F1=0.7149
+binary_compact_v1_cv3 #334 study/random_forest/physiology_workload/compact_v1_leaf20/cal10%: combined=0.8969 macro F1=0.7202
+binary_compact_v1_cv3 #335 study/catboost/physiology_workload/compact_v1_depth3/cal10%: combined=0.9053 macro F1=0.7271
+binary_compact_v1_cv3 #338 study/catboost/physiology_workload/compact_v1_depth5/cal10%: combined=0.9047 macro F1=0.7330
+binary_compact_v1_cv3 #339 study/xgboost/all_numeric/compact_v1_depth1/cal10%: combined=0.9013 macro F1=0.7238
+binary_compact_v1_cv3 #341 study/xgboost/all_numeric/compact_v1_depth2/cal10%: combined=0.9048 macro F1=0.7321
+binary_compact_v1_cv3 #343 study/random_forest/all_numeric/compact_v1_leaf5/cal10%: combined=0.8939 macro F1=0.7174
+binary_compact_v1_cv3 #346 study/random_forest/all_numeric/compact_v1_leaf20/cal10%: combined=0.8955 macro F1=0.7144
+binary_compact_v1_cv3 #349 study/catboost/all_numeric/compact_v1_depth3/cal10%: combined=0.9028 macro F1=0.7270
+binary_compact_v1_cv3 #351 study/catboost/all_numeric/compact_v1_depth5/cal10%: combined=0.9029 macro F1=0.7270
+binary_compact_v1_cv5 #352 study/xgboost/physiology_workload/compact_v1_depth2/cal10%: combined=0.9067 macro F1=0.7276
+binary_compact_v1_cv5 #353 study/catboost/physiology_workload/compact_v1_depth3/cal10%: combined=0.9043 macro F1=0.7286
+binary_compact_v1_cv5 #354 study/xgboost/all_numeric/compact_v1_depth2/cal10%: combined=0.9063 macro F1=0.7304
+binary_compact_v1_cv5 #355 study/xgboost/core6/compact_v1_depth2/cal10%: combined=0.9033 macro F1=0.7244
+binary_compact_v1_cv5 #357 study/xgboost/compact_top5/compact_v1_depth2/cal10%: combined=0.9002 macro F1=0.7204
+binary_compact_v1_cv5 #358 study/random_forest/physiology_workload/compact_v1_leaf20/cal10%: combined=0.8981 macro F1=0.7190
+binary_compact_v1_cv5 #360 study/xgboost/compact_top4/compact_v1_depth2/cal10%: combined=0.8973 macro F1=0.7193
+binary_compact_v1_cv5 #362 study/xgboost/compact_top3/compact_v1_depth2/cal10%: combined=0.8938 macro F1=0.7163
+binary_compact_v1_cv5 #363 study/xgboost/compact_top2/compact_v1_depth2/cal10%: combined=0.8898 macro F1=0.7120
+binary_compact_v1_cv5 #364 study/xgboost/compact_single_recovery_score/compact_v1_depth1/cal10%: combined=0.8699 macro F1=0.6856
+binary_compact_v1_cv5 #366 study/xgboost/physiology_workload/compact_v1_depth2/cal20%: combined=0.9065 macro F1=0.7411
+binary_compact_v1_cv5 #368 study/xgboost/physiology_workload/compact_v1_depth2/cal30%: combined=0.9062 macro F1=0.7381
+binary_compact_v1_athlete_cv5 #369 study/xgboost/physiology_workload/compact_v1_depth2/cal10%: combined=0.9067 macro F1=0.7359
+binary_compact_v1_test #370 study/xgboost/physiology_workload/compact_v1_depth2/cal10%: combined=0.9088 macro F1=0.7426
+binary_compact_v1_athlete_cv5 #372 study/xgboost/core6/compact_v1_depth2/cal10%: combined=0.9043 macro F1=0.7361
+binary_compact_v1_test #373 study/xgboost/core6/compact_v1_depth2/cal10%: combined=0.9061 macro F1=0.7285
+{
+  "target": [
+    "Low Risk",
+    "High Risk"
+  ],
+  "tolerance": 0.005,
+  "selection_rule": "Fewest features within 0.005 combined score of five-fold CV leader; tie by score",
+  "selections": {
+    "best_score": {
+      "name": "study/xgboost/physiology_workload/compact_v1_depth2/cal10%",
+      "features": [
+        "recovery_score",
+        "sleep_quality",
+        "fatigue_index",
+        "training_load",
+        "stress_level",
+        "hydration_level",
+        "heart_rate",
+        "body_temperature",
+        "training_intensity",
+        "training_duration"
+      ],
+      "params": {
+        "max_depth": 2,
+        "n_estimators": 300,
+        "learning_rate": 0.05
+      },
+      "runs": {
+        "binary_compact_v1_cv3": {
+          "id": 329,
+          "combined_score": 0.9055607161411322,
+          "macro_f1": 0.734627993513532,
+          "brier": 0.08710910786474253
+        },
+        "binary_compact_v1_cv5": {
+          "id": 352,
+          "combined_score": 0.9067125049066983,
+          "macro_f1": 0.7276366691837154,
+          "brier": 0.08644987142639263
+        },
+        "binary_compact_v1_athlete_cv5": {
+          "id": 369,
+          "combined_score": 0.9066902676101425,
+          "macro_f1": 0.7358920810059766,
+          "brier": 0.08642157595272956
+        },
+        "binary_compact_v1_test": {
+          "id": 370,
+          "combined_score": 0.908793966783757,
+          "macro_f1": 0.7426338404322794,
+          "brier": 0.08543016077990803
+        }
+      }
+    },
+    "fewest_within_tolerance": {
+      "name": "study/xgboost/core6/compact_v1_depth2/cal10%",
+      "features": [
+        "recovery_score",
+        "sleep_quality",
+        "fatigue_index",
+        "training_load",
+        "stress_level",
+        "hydration_level"
+      ],
+      "params": {
+        "max_depth": 2,
+        "n_estimators": 300,
+        "learning_rate": 0.05
+      },
+      "runs": {
+        "binary_compact_v1_cv3": {
+          "id": 317,
+          "combined_score": 0.9030739927062,
+          "macro_f1": 0.7326275320214495,
+          "brier": 0.08795723546140594
+        },
+        "binary_compact_v1_cv5": {
+          "id": 355,
+          "combined_score": 0.9033051720875338,
+          "macro_f1": 0.7243788834578012,
+          "brier": 0.08770265660276144
+        },
+        "binary_compact_v1_athlete_cv5": {
+          "id": 372,
+          "combined_score": 0.9043455894118172,
+          "macro_f1": 0.7361098634493091,
+          "brier": 0.08716967458118384
+        },
+        "binary_compact_v1_test": {
+          "id": 373,
+          "combined_score": 0.9061444962975221,
+          "macro_f1": 0.7285193394594547,
+          "brier": 0.08676253466520999
+        }
+      }
+    }
+  }
+}

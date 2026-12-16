@@ -1,6 +1,40 @@
-Open terminal
-cd ./Project
+# Aura project
+
+## Launch the website and local LLM
+
+From this `Project/` folder on Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ..\start_demo.ps1
+```
+
+This starts **both** Aura's web server and the local Ollama LLM. First launch
+downloads the runtime, dependencies, and `qwen2.5:1.5b`; allow several minutes
+with internet access. Later launches work offline.
+
+1. Wait for `Demo ready: http://127.0.0.1:8765/demo` in the terminal.
+2. Open [Aura](http://127.0.0.1:8765/demo) if the browser does not open automatically.
+3. Load either example or enter your scores and select **Check my session**.
+   The assistant's explanation and next steps appear automatically afterward.
+4. Keep the terminal open while using the website. Ctrl+C stops the web server.
+
+If `uv` is already installed, the equivalent command from `Project/` is:
+
+```powershell
+uv run --locked python demo.py
+```
+
+See the [root README](../README.md#launch-the-website-and-local-llm-windows) for
+first-time setup, separate LLM/website startup commands, troubleshooting, and
+instructions for another computer.
+
+## Open the notebooks
+
+From `Project/`:
+
+```powershell
 uv run jupyter lab
+```
 
 ## Experiment tracking
 
@@ -61,3 +95,27 @@ Run `uv run python feature_study.py --sweep` for 50 three-class XGBoost variatio
 add `--binary` for 50 binary variations. Each sweep compares 10 feature sets and
 five settings on the same three CV folds within its target. It resumes by skipping
 saved configurations and leaves the holdout out of the sweep.
+
+### Compact feature search
+
+Run `uv run python feature_study.py --compact` and repeat with `--binary` for
+separate three-class and binary searches. Each target screens 84 configurations:
+14 fixed feature sets (1–24 inputs), three model families, and two parameter
+variants per family. Feature subsets follow importance from earlier training CV;
+they are not an exhaustive search over every possible subset.
+
+Three-fold CV screens candidates. Five-fold CV confirms the best candidate at
+each feature count and the best of each model family, then checks 20% and 30%
+calibration splits for the leading configuration (screening uses 10%). Select
+the highest combined score and the fewest features within 0.005 of that score;
+ties prefer the higher score. Both selected configurations receive five-fold
+athlete-disjoint checks and evaluation on the existing session holdout. Selection
+uses session CV only; the athlete check and holdout are diagnostic. The existing
+holdout has already been evaluated in prior experiments, so it is not a fresh
+external test set.
+
+Runs use separate `study_compact_v1_*` / `binary_compact_v1_*` stages and resume
+automatically. Exact parameters, feature names, calibration, per-fold metrics,
+and aggregated metrics are recorded in SQLite. Selected run IDs are also written
+to `experiments/{study,binary}_compact_v1_summary.json`. Use a new version name
+if changing this search's configurations or selection rules.

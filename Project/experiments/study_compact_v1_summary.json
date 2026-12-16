@@ -1,0 +1,97 @@
+{
+  "target": [
+    "Healthy",
+    "Low Risk",
+    "Injured"
+  ],
+  "tolerance": 0.005,
+  "selection_rule": "Fewest features within 0.005 combined score of five-fold CV leader; tie by score",
+  "selections": {
+    "best_score": {
+      "name": "study/xgboost/physiology_workload/compact_v1_depth2/cal10%",
+      "features": [
+        "recovery_score",
+        "sleep_quality",
+        "fatigue_index",
+        "training_load",
+        "stress_level",
+        "hydration_level",
+        "heart_rate",
+        "body_temperature",
+        "training_intensity",
+        "training_duration"
+      ],
+      "params": {
+        "max_depth": 2,
+        "n_estimators": 300,
+        "learning_rate": 0.05
+      },
+      "runs": {
+        "study_compact_v1_cv3": {
+          "id": 340,
+          "combined_score": 0.738003527826375,
+          "macro_f1": 0.48871402028002037,
+          "brier": 0.45882942033266444
+        },
+        "study_compact_v1_cv5": {
+          "id": 367,
+          "combined_score": 0.737574204837453,
+          "macro_f1": 0.49048372169630916,
+          "brier": 0.4590972419490696
+        },
+        "study_compact_v1_athlete_cv5": {
+          "id": 384,
+          "combined_score": 0.7383539255882097,
+          "macro_f1": 0.48084452942624595,
+          "brier": 0.4594092319335774
+        },
+        "study_compact_v1_test": {
+          "id": 385,
+          "combined_score": 0.7376317171973379,
+          "macro_f1": 0.48262501134982355,
+          "brier": 0.4586874404406418
+        }
+      }
+    },
+    "fewest_within_tolerance": {
+      "name": "study/catboost/compact_top3/compact_v1_depth3/cal10%",
+      "features": [
+        "recovery_score",
+        "stress_level",
+        "fatigue_index"
+      ],
+      "params": {
+        "iterations": 300,
+        "depth": 3,
+        "learning_rate": 0.05,
+        "auto_class_weights": null
+      },
+      "runs": {
+        "study_compact_v1_cv3": {
+          "id": 281,
+          "combined_score": 0.7342524983048938,
+          "macro_f1": 0.47585650452342093,
+          "brier": 0.4652416098473773
+        },
+        "study_compact_v1_cv5": {
+          "id": 378,
+          "combined_score": 0.7340359793405904,
+          "macro_f1": 0.4753483865956814,
+          "brier": 0.4653208323910242
+        },
+        "study_compact_v1_athlete_cv5": {
+          "id": 386,
+          "combined_score": 0.7337932482063515,
+          "macro_f1": 0.47514805462202236,
+          "brier": 0.4657084786589506
+        },
+        "study_compact_v1_test": {
+          "id": 387,
+          "combined_score": 0.7336368029234589,
+          "macro_f1": 0.47794864253393926,
+          "brier": 0.46567152122684285
+        }
+      }
+    }
+  }
+}

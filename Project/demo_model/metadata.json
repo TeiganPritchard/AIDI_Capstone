@@ -1,0 +1,80 @@
+{
+  "id": 355,
+  "model": "XGBClassifier",
+  "name": "study/xgboost/core6/compact_v1_depth2/cal10%",
+  "evaluation": "binary_compact_v1_cv5",
+  "classes": [
+    "Low Risk",
+    "High Risk"
+  ],
+  "feature_count": 6,
+  "combined_score": 0.9033051720875338,
+  "fields": [
+    {
+      "name": "recovery_score",
+      "median": 54.5076203847117,
+      "minimum": 9.543159149864987,
+      "maximum": 98.0
+    },
+    {
+      "name": "sleep_quality",
+      "median": 5.7604388499521635,
+      "minimum": 1.155807476051645,
+      "maximum": 10.0
+    },
+    {
+      "name": "fatigue_index",
+      "median": 57.59793280434786,
+      "minimum": 15.0,
+      "maximum": 187.47467819798848
+    },
+    {
+      "name": "training_load",
+      "median": 651.7756095965456,
+      "minimum": 150.0,
+      "maximum": 2388.1906152871643
+    },
+    {
+      "name": "stress_level",
+      "median": 0.41904645358075443,
+      "minimum": 0.1,
+      "maximum": 0.95
+    },
+    {
+      "name": "hydration_level",
+      "median": 78.22389568607036,
+      "minimum": 45.0,
+      "maximum": 100.0
+    }
+  ],
+  "cutoffs": [
+    0.2254125665556608
+  ],
+  "temperature": 1.0352649238413776,
+  "presets": {
+    "Low Risk": {
+      "recovery_score": 57.84,
+      "sleep_quality": 6.19,
+      "fatigue_index": 61.94,
+      "training_load": 535.09,
+      "stress_level": 0.35,
+      "hydration_level": 89.78
+    },
+    "High Risk": {
+      "recovery_score": 27.01,
+      "sleep_quality": 4.31,
+      "fatigue_index": 123.54,
+      "training_load": 995.18,
+      "stress_level": 0.21,
+      "hydration_level": 74.72
+    }
+  },
+  "calibration_fraction": 0.1,
+  "source_run": 355,
+  "training_data_sha256": "13d1d8c97ab35cc27a78a545e60274f87d0f35af21c9517a9a16e69a8a60a821",
+  "metrics": {
+    "cv_brier": 0.08770265660276144,
+    "cv_macro_f1": 0.7243788834578012
+  },
+  "model_sha256": "ab4f7ef1cb583c0ea121aa1037a84a88aaea6416684d494f52c3e3b24dad8d45"
+}

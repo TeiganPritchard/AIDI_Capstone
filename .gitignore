@@ -1,0 +1,3 @@
+Project/.local-llm/
+Project/.uv-cache/
+Project/**/__pycache__/

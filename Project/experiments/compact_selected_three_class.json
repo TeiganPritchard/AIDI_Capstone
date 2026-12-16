@@ -1,0 +1,588 @@
+{
+  "id": 378,
+  "timestamp": "2026-12-16T08:57:16+00:00",
+  "name": "study/catboost/compact_top3/compact_v1_depth3/cal10%",
+  "evaluated_on": "study_compact_v1_cv5",
+  "model": "CatBoostClassifier",
+  "params": {
+    "allow_writing_files": false,
+    "depth": 3,
+    "iterations": 300,
+    "learning_rate": 0.05,
+    "loss_function": "MultiClass",
+    "random_seed": 42,
+    "thread_count": 4,
+    "verbose": false
+  },
+  "notes": "Feature and split study",
+  "git_commit": "d0ca7fa042963cd779bada2507a1f41b23f5e418",
+  "metrics": {
+    "accuracy": 0.5925514174541412,
+    "raw_brier": 0.46514403603464083,
+    "calibrated_brier": 0.4653208323910242,
+    "log_loss": 0.7618788380247504,
+    "combined_score": 0.7340359793405904,
+    "threshold_metrics": {
+      "Healthy": {
+        "Accuracy (OvR)": 0.6569390402075227,
+        "Precision": 0.7231819448314294,
+        "Recall": 0.75155639206602,
+        "F1": 0.7370962016329429,
+        "TPR": 0.75155639206602,
+        "FPR": 0.5111911499871367
+      },
+      "Low Risk": {
+        "Accuracy (OvR)": 0.6725032425421531,
+        "Precision": 0.1791497975708502,
+        "Recall": 0.1561535068372298,
+        "F1": 0.16686306858354938,
+        "TPR": 0.1561535068372298,
+        "FPR": 0.1902193033892342
+      },
+      "Injured": {
+        "Accuracy (OvR)": 0.8556605521586066,
+        "Precision": 0.5189024390243903,
+        "Recall": 0.5253086419753087,
+        "F1": 0.5220858895705521,
+        "TPR": 0.5253086419753087,
+        "FPR": 0.08600392413342053
+      },
+      "Macro average": {
+        "Accuracy (OvR)": 0.7283676116360942,
+        "Precision": 0.47374472714222327,
+        "Recall": 0.4776728469595195,
+        "F1": 0.4753483865956814,
+        "TPR": 0.4776728469595195,
+        "FPR": 0.2624714591699305
+      }
+    },
+    "probability_metrics": {
+      "Healthy": {
+        "Raw Brier": 0.20964246870409756,
+        "Calibrated Brier": 0.20974219736031421,
+        "ROC AUC": 0.6568001522971834,
+        "PR AUC": 0.7316095812709724
+      },
+      "Low Risk": {
+        "Raw Brier": 0.16418785995434138,
+        "Calibrated Brier": 0.16423049087212993,
+        "ROC AUC": 0.5661216047481756,
+        "PR AUC": 0.23986829016368164
+      },
+      "Injured": {
+        "Raw Brier": 0.09131370737620191,
+        "Calibrated Brier": 0.09134814415858004,
+        "ROC AUC": 0.8792753675847199,
+        "PR AUC": 0.5449512368996587
+      },
+      "Macro average": {
+        "Raw Brier": 0.15504801201154694,
+        "Calibrated Brier": 0.1551069441303414,
+        "ROC AUC": 0.700732374876693,
+        "PR AUC": 0.5054763694447709
+      }
+    },
+    "confusion_matrix": {
+      "Healthy": {
+        "Healthy": 5191,
+        "Low Risk": 1137,
+        "Injured": 579
+      },
+      "Low Risk": {
+        "Healthy": 1703,
+        "Low Risk": 354,
+        "Injured": 210
+      },
+      "Injured": {
+        "Healthy": 284,
+        "Low Risk": 485,
+        "Injured": 851
+      }
+    },
+    "calibration_by_fold": [
+      {
+        "temperature": 1.0352649238413776,
+        "cutoffs": [
+          0.47977171473970714,
+          0.9529528205271073
+        ]
+      },
+      {
+        "temperature": 1.0,
+        "cutoffs": [
+          0.5850274318593116,
+          0.9879837627144377
+        ]
+      },
+      {
+        "temperature": 0.9659363289248455,
+        "cutoffs": [
+          0.43199935968887326,
+          0.8505812116413621
+        ]
+      },
+      {
+        "temperature": 1.0717734625362934,
+        "cutoffs": [
+          0.7220141338735467,
+          0.9471780763253661
+        ]
+      },
+      {
+        "temperature": 0.9659363289248455,
+        "cutoffs": [
+          0.4035018383909405,
+          0.6778056229386056
+        ]
+      }
+    ],
+    "fold_metrics": [
+      {
+        "accuracy": 0.5613710050949514,
+        "raw_brier": 0.46805329048814115,
+        "calibrated_brier": 0.46797828974675326,
+        "log_loss": 0.7646089157752619,
+        "combined_score": 0.7329006554915047,
+        "threshold_metrics": {
+          "Healthy": {
+            "Accuracy (OvR)": 0.6396479851783233,
+            "Precision": 0.7260479041916168,
+            "Recall": 0.7018813314037626,
+            "F1": 0.7137601177336277,
+            "TPR": 0.7018813314037626,
+            "FPR": 0.47104247104247104
+          },
+          "Low Risk": {
+            "Accuracy (OvR)": 0.618805002315887,
+            "Precision": 0.16363636363636364,
+            "Recall": 0.1986754966887417,
+            "F1": 0.1794616151545364,
+            "TPR": 0.1986754966887417,
+            "FPR": 0.2696365767878077
+          },
+          "Injured": {
+            "Accuracy (OvR)": 0.8642890226956924,
+            "Precision": 0.5567765567765568,
+            "Recall": 0.4691358024691358,
+            "F1": 0.509212730318258,
+            "TPR": 0.4691358024691358,
+            "FPR": 0.06594005449591281
+          },
+          "Macro average": {
+            "Accuracy (OvR)": 0.7075806700633009,
+            "Precision": 0.4821536082015124,
+            "Recall": 0.4565642101872134,
+            "F1": 0.4674781544021407,
+            "TPR": 0.4565642101872134,
+            "FPR": 0.2688730341087305
+          }
+        },
+        "probability_metrics": {
+          "Healthy": {
+            "Raw Brier": 0.21176203326972198,
+            "Calibrated Brier": 0.21174166229512448,
+            "ROC AUC": 0.6516761748310229,
+            "PR AUC": 0.7297248642424627
+          },
+          "Low Risk": {
+            "Raw Brier": 0.16358743506643536,
+            "Calibrated Brier": 0.1635895466263063,
+            "ROC AUC": 0.572736401067263,
+            "PR AUC": 0.24887617141705842
+          },
+          "Injured": {
+            "Raw Brier": 0.09270382215198378,
+            "Calibrated Brier": 0.09264708082532248,
+            "ROC AUC": 0.8749587916708716,
+            "PR AUC": 0.5349973661813341
+          },
+          "Macro average": {
+            "Raw Brier": 0.15601776349604704,
+            "Calibrated Brier": 0.15599276324891775,
+            "ROC AUC": 0.699790455856386,
+            "PR AUC": 0.5045328006136184
+          }
+        },
+        "confusion_matrix": {
+          "Healthy": {
+            "Healthy": 970,
+            "Low Risk": 324,
+            "Injured": 88
+          },
+          "Low Risk": {
+            "Healthy": 330,
+            "Low Risk": 90,
+            "Injured": 33
+          },
+          "Injured": {
+            "Healthy": 36,
+            "Low Risk": 136,
+            "Injured": 152
+          }
+        }
+      },
+      {
+        "accuracy": 0.6225104214914312,
+        "raw_brier": 0.4601441681421041,
+        "calibrated_brier": 0.4601441681421042,
+        "log_loss": 0.7537104049850681,
+        "combined_score": 0.736213190525097,
+        "threshold_metrics": {
+          "Healthy": {
+            "Accuracy (OvR)": 0.6850393700787402,
+            "Precision": 0.7273316062176166,
+            "Recall": 0.8125904486251809,
+            "F1": 0.7676008202323992,
+            "TPR": 0.8125904486251809,
+            "FPR": 0.5418275418275418
+          },
+          "Low Risk": {
+            "Accuracy (OvR)": 0.6910606762389996,
+            "Precision": 0.1977401129943503,
+            "Recall": 0.1545253863134658,
+            "F1": 0.1734820322180917,
+            "TPR": 0.1545253863134658,
+            "FPR": 0.16647127784290738
+          },
+          "Injured": {
+            "Accuracy (OvR)": 0.8689207966651228,
+            "Precision": 0.578544061302682,
+            "Recall": 0.4660493827160494,
+            "F1": 0.5162393162393163,
+            "TPR": 0.4660493827160494,
+            "FPR": 0.05994550408719346
+          },
+          "Macro average": {
+            "Accuracy (OvR)": 0.7483402809942875,
+            "Precision": 0.5012052601715496,
+            "Recall": 0.477721739218232,
+            "F1": 0.4857740562299357,
+            "TPR": 0.477721739218232,
+            "FPR": 0.25608144125254756
+          }
+        },
+        "probability_metrics": {
+          "Healthy": {
+            "Raw Brier": 0.2070483132809795,
+            "Calibrated Brier": 0.2070483132809795,
+            "ROC AUC": 0.6657852290992667,
+            "PR AUC": 0.7356590842838571
+          },
+          "Low Risk": {
+            "Raw Brier": 0.16450576827465296,
+            "Calibrated Brier": 0.164505768274653,
+            "ROC AUC": 0.5544157874169597,
+            "PR AUC": 0.22674378095501052
+          },
+          "Injured": {
+            "Raw Brier": 0.08859008658647165,
+            "Calibrated Brier": 0.08859008658647166,
+            "ROC AUC": 0.8872943788475124,
+            "PR AUC": 0.5826080203605226
+          },
+          "Macro average": {
+            "Raw Brier": 0.15338138938070137,
+            "Calibrated Brier": 0.1533813893807014,
+            "ROC AUC": 0.7024984651212463,
+            "PR AUC": 0.5150036285331301
+          }
+        },
+        "confusion_matrix": {
+          "Healthy": {
+            "Healthy": 1123,
+            "Low Risk": 181,
+            "Injured": 78
+          },
+          "Low Risk": {
+            "Healthy": 351,
+            "Low Risk": 70,
+            "Injured": 32
+          },
+          "Injured": {
+            "Healthy": 70,
+            "Low Risk": 103,
+            "Injured": 151
+          }
+        }
+      },
+      {
+        "accuracy": 0.5650764242704956,
+        "raw_brier": 0.4647853258619379,
+        "calibrated_brier": 0.46494772756473085,
+        "log_loss": 0.760533700108245,
+        "combined_score": 0.7345459965349406,
+        "threshold_metrics": {
+          "Healthy": {
+            "Accuracy (OvR)": 0.6368689207966651,
+            "Precision": 0.7266514806378133,
+            "Recall": 0.6929761042722665,
+            "F1": 0.7094143810229799,
+            "TPR": 0.6929761042722665,
+            "FPR": 0.46272493573264784
+          },
+          "Low Risk": {
+            "Accuracy (OvR)": 0.6415006947660954,
+            "Precision": 0.1774193548387097,
+            "Recall": 0.19383259911894274,
+            "F1": 0.18526315789473685,
+            "TPR": 0.19383259911894274,
+            "FPR": 0.23929618768328445
+          },
+          "Injured": {
+            "Accuracy (OvR)": 0.8517832329782307,
+            "Precision": 0.5057803468208093,
+            "Recall": 0.5401234567901234,
+            "F1": 0.5223880597014925,
+            "TPR": 0.5401234567901234,
+            "FPR": 0.09318801089918256
+          },
+          "Macro average": {
+            "Accuracy (OvR)": 0.7100509495136637,
+            "Precision": 0.46995039409911077,
+            "Recall": 0.4756440533937776,
+            "F1": 0.4723551995397364,
+            "TPR": 0.4756440533937776,
+            "FPR": 0.2650697114383716
+          }
+        },
+        "probability_metrics": {
+          "Healthy": {
+            "Raw Brier": 0.210094128652939,
+            "Calibrated Brier": 0.21015094881811255,
+            "ROC AUC": 0.6494492832398564,
+            "PR AUC": 0.7242219219042517
+          },
+          "Low Risk": {
+            "Raw Brier": 0.16408432837761738,
+            "Calibrated Brier": 0.16416409174123545,
+            "ROC AUC": 0.5751611611352978,
+            "PR AUC": 0.24606589470549384
+          },
+          "Injured": {
+            "Raw Brier": 0.09060686883138146,
+            "Calibrated Brier": 0.09063268700538285,
+            "ROC AUC": 0.8800871261815858,
+            "PR AUC": 0.5586712410363817
+          },
+          "Macro average": {
+            "Raw Brier": 0.15492844195397928,
+            "Calibrated Brier": 0.1549825758549103,
+            "ROC AUC": 0.7015658568522466,
+            "PR AUC": 0.5096530192153758
+          }
+        },
+        "confusion_matrix": {
+          "Healthy": {
+            "Healthy": 957,
+            "Low Risk": 298,
+            "Injured": 126
+          },
+          "Low Risk": {
+            "Healthy": 321,
+            "Low Risk": 88,
+            "Injured": 45
+          },
+          "Injured": {
+            "Healthy": 39,
+            "Low Risk": 110,
+            "Injured": 175
+          }
+        }
+      },
+      {
+        "accuracy": 0.6387216303844372,
+        "raw_brier": 0.4623720137727092,
+        "calibrated_brier": 0.46271497820391244,
+        "log_loss": 0.7581338458849473,
+        "combined_score": 0.7374343727547069,
+        "threshold_metrics": {
+          "Healthy": {
+            "Accuracy (OvR)": 0.6804075961093099,
+            "Precision": 0.7050445103857567,
+            "Recall": 0.8602461984069515,
+            "F1": 0.7749510763209393,
+            "TPR": 0.8602461984069515,
+            "FPR": 0.6388174807197944
+          },
+          "Low Risk": {
+            "Accuracy (OvR)": 0.729504400185271,
+            "Precision": 0.15425531914893617,
+            "Recall": 0.06387665198237885,
+            "F1": 0.09034267912772585,
+            "TPR": 0.06387665198237885,
+            "FPR": 0.09325513196480939
+          },
+          "Injured": {
+            "Accuracy (OvR)": 0.8675312644742936,
+            "Precision": 0.5664335664335665,
+            "Recall": 0.5,
+            "F1": 0.5311475409836065,
+            "TPR": 0.5,
+            "FPR": 0.06757493188010899
+          },
+          "Macro average": {
+            "Accuracy (OvR)": 0.7591477535896248,
+            "Precision": 0.47524446532275305,
+            "Recall": 0.47470761679644347,
+            "F1": 0.4654804321440906,
+            "TPR": 0.47470761679644347,
+            "FPR": 0.2665491815215709
+          }
+        },
+        "probability_metrics": {
+          "Healthy": {
+            "Raw Brier": 0.2084017836990396,
+            "Calibrated Brier": 0.20865549174115566,
+            "ROC AUC": 0.6635908929299397,
+            "PR AUC": 0.7413399939668659
+          },
+          "Low Risk": {
+            "Raw Brier": 0.1642909690822882,
+            "Calibrated Brier": 0.1643921867461681,
+            "ROC AUC": 0.5707797744390042,
+            "PR AUC": 0.2464727990900879
+          },
+          "Injured": {
+            "Raw Brier": 0.08967926099138138,
+            "Calibrated Brier": 0.08966729971658867,
+            "ROC AUC": 0.8843080364651663,
+            "PR AUC": 0.5608455063986252
+          },
+          "Macro average": {
+            "Raw Brier": 0.15412400459090306,
+            "Calibrated Brier": 0.1542383260679708,
+            "ROC AUC": 0.70622623461137,
+            "PR AUC": 0.5162194331518597
+          }
+        },
+        "confusion_matrix": {
+          "Healthy": {
+            "Healthy": 1188,
+            "Low Risk": 102,
+            "Injured": 91
+          },
+          "Low Risk": {
+            "Healthy": 392,
+            "Low Risk": 29,
+            "Injured": 33
+          },
+          "Injured": {
+            "Healthy": 105,
+            "Low Risk": 57,
+            "Injured": 162
+          }
+        }
+      },
+      {
+        "accuracy": 0.5750695088044485,
+        "raw_brier": 0.47036780143837387,
+        "calibrated_brier": 0.4708215461038793,
+        "log_loss": 0.7724122021864226,
+        "combined_score": 0.7312129175074014,
+        "threshold_metrics": {
+          "Healthy": {
+            "Accuracy (OvR)": 0.6427247451343837,
+            "Precision": 0.7353395061728395,
+            "Recall": 0.6900796524257784,
+            "F1": 0.7119910347403811,
+            "TPR": 0.6900796524257784,
+            "FPR": 0.44144144144144143
+          },
+          "Low Risk": {
+            "Accuracy (OvR)": 0.6816496756255792,
+            "Precision": 0.19845360824742267,
+            "Recall": 0.16997792494481237,
+            "F1": 0.18311533888228299,
+            "TPR": 0.16997792494481237,
+            "FPR": 0.18240469208211144
+          },
+          "Injured": {
+            "Accuracy (OvR)": 0.8257645968489342,
+            "Precision": 0.4451476793248945,
+            "Recall": 0.6512345679012346,
+            "F1": 0.5288220551378446,
+            "TPR": 0.6512345679012346,
+            "FPR": 0.14340239912758998
+          },
+          "Macro average": {
+            "Accuracy (OvR)": 0.7167130058696324,
+            "Precision": 0.45964693124838557,
+            "Recall": 0.5037640484239417,
+            "F1": 0.47464280958683625,
+            "TPR": 0.5037640484239417,
+            "FPR": 0.2557495108837143
+          }
+        },
+        "probability_metrics": {
+          "Healthy": {
+            "Raw Brier": 0.21090667016735062,
+            "Calibrated Brier": 0.21111520661305072,
+            "ROC AUC": 0.6584139223530969,
+            "PR AUC": 0.7362917599483325
+          },
+          "Low Risk": {
+            "Raw Brier": 0.16447093008239808,
+            "Calibrated Brier": 0.16450098625963633,
+            "ROC AUC": 0.5637334679846964,
+            "PR AUC": 0.24269718284886865
+          },
+          "Injured": {
+            "Raw Brier": 0.09499020118862517,
+            "Calibrated Brier": 0.09520535323119225,
+            "ROC AUC": 0.8713624338624338,
+            "PR AUC": 0.5055927398665042
+          },
+          "Macro average": {
+            "Raw Brier": 0.15678926714612462,
+            "Calibrated Brier": 0.15694051536795975,
+            "ROC AUC": 0.6978366080667424,
+            "PR AUC": 0.4948605608879018
+          }
+        },
+        "confusion_matrix": {
+          "Healthy": {
+            "Healthy": 953,
+            "Low Risk": 232,
+            "Injured": 196
+          },
+          "Low Risk": {
+            "Healthy": 309,
+            "Low Risk": 77,
+            "Injured": 67
+          },
+          "Injured": {
+            "Healthy": 34,
+            "Low Risk": 79,
+            "Injured": 211
+          }
+        }
+      }
+    ],
+    "feature_importance": {
+      "recovery_score": 72.77946672713672,
+      "stress_level": 15.921309461141226,
+      "fatigue_index": 11.299223811722062
+    },
+    "data": {
+      "feature_count": 3,
+      "features": [
+        "recovery_score",
+        "stress_level",
+        "fatigue_index"
+      ],
+      "evaluated_rows": 10794,
+      "feature_set": "compact_top3",
+      "calibration_fraction": 0.1,
+      "holdout_fraction": 0.3,
+      "split_seed": 42,
+      "imputation": "fit-fold median",
+      "source": "RawData.csv",
+      "cv_folds": 5,
+      "target_classes": [
+        "Healthy",
+        "Low Risk",
+        "Injured"
+      ]
+    }
+  }
+}

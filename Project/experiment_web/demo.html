@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101410">
+  <title>Aura · Your game. Your next move.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23d6fa5b'/%3E%3Cpath d='M9 28 20 9l11 19h-7l-4-7-4 7Z' fill='%23101410'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/demo.css">
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+  <div class="top-line"></div>
+  <header>
+    <a class="wordmark" href="/demo" aria-label="Aura home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 30 20 7l13 23h-8l-5-9-5 9Z"/><path d="M16 30h8l-4 7Z" opacity=".5"/></svg>aura<span aria-hidden="true">+</span></a>
+    <nav aria-label="Main navigation"><a class="nav-active" href="#check-in">Session check-in</a><a href="#how-it-works">How it works</a></nav>
+    <span class="header-tag"><i></i> BUILT FOR YOUR NEXT SESSION</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span></span> YOUR PERFORMANCE STARTS WITH A CHECK-IN</p><h1 id="hero-title">TRAIN HARD.<br><em>RECOVER SMART.</em></h1><p class="intro-copy">Know what your body is bringing to the next session.<br>Check your injury risk and find your next move.</p><a class="hero-cta" href="#check-in">Check my session <span>↗</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="track track-one"></div><div class="track track-two"></div><div class="track track-three"></div><div class="track track-four"></div><span class="art-label">THE BIG PICTURE<br>STARTS WITH YOU.</span><div class="art-count">06<span>INPUTS.<br>ONE CHECK-IN.</span></div><span class="art-arrow">↗</span><span class="art-bottom">MOVE WITH INTENTION. / AURA</span></div>
+    </section>
+    <div class="session-strip"><span>RECOVERY <b>+</b> SLEEP <b>+</b> FATIGUE <b>+</b> LOAD <b>+</b> STRESS <b>+</b> HYDRATION</span><span id="llm-status"><i class="status-dot"></i> Connecting Aura assist…</span></div>
+    <div class="workspace" id="check-in">
+      <section class="card input-card" aria-labelledby="input-title">
+        <div class="section-top"><div><p class="eyebrow">01 / CHECK IN</p><h2 id="input-title">How are you showing up?</h2></div><span class="small-pill">6 SIGNALS</span></div>
+        <p class="muted">Move a slider or type an exact value. The controls use each score’s scale, starting at study medians.</p>
+        <div class="presets" aria-label="Example inputs"><button id="preset-low" type="button" disabled><span class="preset-icon low">↘</span><span>Low Risk example<small>Try a lower-risk session</small></span><span class="arrow">↗</span></button><button id="preset-high" type="button" disabled><span class="preset-icon high">↗</span><span>High Risk example<small>Try a higher-risk session</small></span><span class="arrow">↗</span></button></div>
+        <form id="session-form"><div class="fields" id="feature-inputs"></div><button id="predict" class="primary" type="submit" disabled>Check my session <span>↗</span></button><p id="form-status" class="form-status" role="status">Getting your check-in ready…</p></form>
+        <div class="input-footnote"><span class="privacy-icon" aria-hidden="true">⌁</span><p>On your device. On your terms.<br><span>Your measurements stay on this computer.</span></p></div>
+      </section>
+      <section class="card result-card" aria-labelledby="result-title" aria-live="polite">
+        <p class="eyebrow">02 / YOUR OUTLOOK</p><div class="result-heading"><h2 id="result-title">Find your next move.</h2><span class="small-pill" id="result-badge">AWAITING CHECK-IN</span></div>
+        <div id="empty-result" class="empty-result"><div class="empty-target" aria-hidden="true"><span>↗</span></div><h3>A little insight.<br>A smarter next session.</h3><p>Your outlook and personal guidance<br>will appear after your check-in.</p></div>
+        <div id="result" hidden>
+          <div class="decision"><div><p class="muted">YOUR SESSION CHECK-IN</p><h3 id="classification"></h3></div><div class="probability"><strong id="probability"></strong><span>Estimated High Risk probability</span></div></div>
+          <div class="risk-track" role="img" id="risk-track"><div id="risk-fill"></div><span id="cutoff-marker"></span></div><div class="track-labels"><span>0%</span><span id="threshold"></span><span>100%</span></div>
+          <p class="decision-note" id="decision-note"></p>
+          <div class="factors-heading"><h3>Your biggest signals</h3><span>PERSONAL TO THIS CHECK-IN</span></div><p class="muted factor-hint">Which inputs raised or lowered your estimate? Longer bars mean a bigger influence.</p><div id="factors" class="factors"></div><p class="factor-legend"><span class="legend-down">● Lowers estimate</span><span class="legend-up">● Raises estimate</span></p>
+          <div class="explanation"><div class="explanation-top"><div><p class="ai-label">✦ AURA ASSIST</p><h3>Your next move</h3></div><button id="explain" type="button" disabled>Writing guidance…</button></div><p id="explanation-text">Your explanation and next steps will appear automatically after checking a session.</p><div id="suggestions" class="next-steps" hidden></div><small id="explanation-source">Personal guidance, generated on your device.</small></div>
+        </div>
+      </section>
+    </div>
+    <section id="how-it-works" class="how-it-works" aria-labelledby="how-title"><div class="how-heading"><p class="eyebrow">THE THINKING BEHIND YOUR CHECK-IN</p><h2 id="how-title">Less guesswork.<br>More awareness.</h2></div><div class="how-step"><span>01</span><h3>Check in with yourself.</h3><p>Bring six session scores. Use the scales shown in the form so your inputs match the model’s study data.</p></div><div class="how-step"><span>02</span><h3>See what stands out.</h3><p>Get a risk estimate and see which measurements mattered most for this specific prediction.</p></div><div class="how-step"><span>03</span><h3>Plan your next move.</h3><p>Aura turns those signals into everyday language and general training suggestions to discuss with your coach.</p></div></section>
+    <details class="model-details"><summary>About the model &amp; guidance</summary><div><p>Aura is an educational sports science demo using a six-feature XGBoost model (run 355). Five-fold CV: Brier loss 0.0877, macro F1 0.7244. High Risk starts at a calibrated probability of 22.54%; it does not mean injury is certain. Session validation can share athletes between folds.</p><p>Feature contributions use TreeSHAP in raw log-odds before calibration. They describe model associations, not causes. “Lower” and “higher” comparisons use study medians, not medical thresholds. General training suggestions are separate from evidence that changing a score will prevent injury.</p><p>Guidance draws on <a href="https://www.orthoinfo.org/staying-healthy/fitness--exercise/safe-exercise/" target="_blank" rel="noopener noreferrer">AAOS safe exercise guidance ↗</a> and <a href="https://www.ausport.gov.au/ais/position_statements/training-load-in-relation-to-loading-and-unloading-phases-of-training" target="_blank" rel="noopener noreferrer">AIS training-load guidance ↗</a>. Use professional advice for pain, injury, or decisions about returning to sport.</p><a href="/">View the model experiments ↗</a></div></details>
+    <footer><a class="footer-brand" href="/demo">aura<span> / </span></a><span>STAY CURIOUS. TRAIN WITH INTENTION.</span><p>Educational training insight. Not a diagnosis or a guarantee of safe training.</p></footer>
+  </main>
+</body>
+</html>

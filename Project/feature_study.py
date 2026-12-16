@@ -72,6 +72,33 @@ SWEEP_SETTINGS = [
                               "subsample": 0.8, "colsample_bytree": 0.8}, 0.15),
 ]
 
+# Fixed before evaluating this batch; order follows earlier training-CV importance.
+COMPACT_FEATURES = {
+    **{f"compact_single_{column}": [column] for column in CORE6},
+    "compact_top2": ["recovery_score", "stress_level"],
+    "compact_top3": ["recovery_score", "stress_level", "fatigue_index"],
+    "compact_top4": ["recovery_score", "stress_level", "fatigue_index", "training_load"],
+    "compact_top5": ["recovery_score", "stress_level", "fatigue_index", "training_load", "sleep_quality"],
+    "core4": CORE4,
+    "core6": CORE6,
+    "physiology_workload": SWEEP_BASE,
+    "all_numeric": None,
+}
+COMPACT_SETTINGS = {
+    "xgboost": [
+        ("compact_v1_depth1", {"max_depth": 1, "n_estimators": 250, "learning_rate": 0.08}),
+        ("compact_v1_depth2", {"max_depth": 2, "n_estimators": 300, "learning_rate": 0.05}),
+    ],
+    "random_forest": [
+        ("compact_v1_leaf5", {"n_estimators": 200, "min_samples_leaf": 5, "max_features": 1.0}),
+        ("compact_v1_leaf20", {"n_estimators": 200, "min_samples_leaf": 20, "max_features": 1.0}),
+    ],
+    "catboost": [
+        ("compact_v1_depth3", {"iterations": 300, "depth": 3, "learning_rate": 0.05, "auto_class_weights": None}),
+        ("compact_v1_depth5", {"iterations": 300, "depth": 5, "learning_rate": 0.05, "l2_leaf_reg": 8, "auto_class_weights": None}),
+    ],
+}
+
 
 @dataclass(frozen=True)
 class Candidate:
@@ -95,6 +122,7 @@ def evaluate(candidate, X, y, splits, stage, class_names, X_test=None, y_test=No
     predictions = np.empty(len(y_eval), dtype=int)
     calibration = []
     importance = []
+    fold_metrics = []
     for fit_rows, check_rows in splits:
         params = candidate.params.copy()
         if len(class_names) == 2:
@@ -113,9 +141,14 @@ def evaluate(candidate, X, y, splits, stage, class_names, X_test=None, y_test=No
         calibrated[check_rows] = temperature_softmax(raw[check_rows], temperature)
         predictions[check_rows] = ordinal_predictions(calibrated[check_rows], cutoffs)
         calibration.append({"temperature": float(temperature), "cutoffs": list(map(float, cutoffs))})
+        fold_metrics.append(score_predictions(
+            y_eval.iloc[check_rows], raw[check_rows], calibrated[check_rows],
+            predictions[check_rows], class_names=class_names,
+        ))
 
     metrics = score_predictions(y_eval, raw, calibrated, predictions, class_names=class_names)
     metrics["calibration_by_fold"] = calibration
+    metrics["fold_metrics"] = fold_metrics
     metrics["feature_importance"] = pd.DataFrame(importance).mean().to_dict()
     metrics["data"] = {
         "feature_count": len(columns), "features": columns, "evaluated_rows": len(y_eval),
@@ -134,10 +167,84 @@ def evaluate(candidate, X, y, splits, stage, class_names, X_test=None, y_test=No
     return metrics["combined_score"]
 
 
+def compact_study(X, y, X_test, y_test, groups, prefix, class_names):
+    """Screen 84 configurations, confirm the size frontier, then audit two picks."""
+    FEATURES.update(COMPACT_FEATURES)
+    tolerance = 0.005
+    with closing(connect()) as connection:
+        saved = {
+            (row["name"], row["evaluated_on"]): (row["id"], json.loads(row["metrics"]))
+            for row in connection.execute("SELECT id, name, evaluated_on, metrics FROM runs ORDER BY id")
+        }
+
+    def run(candidate, stage, splits, *, holdout=False):
+        key = (candidate.name, stage)
+        if key not in saved:
+            evaluate(candidate, X, y, splits, stage, class_names,
+                     X_test=X_test if holdout else None, y_test=y_test if holdout else None)
+            with closing(connect()) as connection:
+                row = connection.execute(
+                    "SELECT id, metrics FROM runs WHERE name=? AND evaluated_on=? ORDER BY id DESC LIMIT 1", key
+                ).fetchone()
+            saved[key] = (row["id"], json.loads(row["metrics"]))
+        return saved[key][1]["combined_score"]
+
+    screen = list(StratifiedKFold(3, shuffle=True, random_state=SEED).split(X, y))
+    ranked = []
+    for feature_set in COMPACT_FEATURES:
+        for model, settings in COMPACT_SETTINGS.items():
+            for variant, params in settings:
+                candidate = Candidate(model, feature_set, variant, params, 0.1)
+                score = run(candidate, f"{prefix}_compact_v1_cv3", screen)
+                ranked.append((score, candidate))
+    ranked.sort(key=lambda entry: entry[0], reverse=True)
+    # Retain the best at each size and the best of each model family.
+    finalists, sizes, models = {}, set(), set()
+    for _, candidate in ranked:
+        size = len(FEATURES[candidate.features] or X.columns.tolist())
+        if size not in sizes or candidate.model not in models:
+            finalists[candidate.name] = candidate
+        sizes.add(size)
+        models.add(candidate.model)
+    confirm = list(StratifiedKFold(5, shuffle=True, random_state=SEED).split(X, y))
+    confirmed = [(run(c, f"{prefix}_compact_v1_cv5", confirm), c) for c in finalists.values()]
+    _, leader = max(confirmed, key=lambda entry: entry[0])
+    for fraction in (0.2, 0.3):
+        candidate = replace(leader, calibration_size=fraction)
+        confirmed.append((run(candidate, f"{prefix}_compact_v1_cv5", confirm), candidate))
+    best_score, winner = max(confirmed, key=lambda entry: entry[0])
+    eligible = [(s, c) for s, c in confirmed if s >= best_score - tolerance]
+    _, compact = min(eligible, key=lambda entry: (
+        len(FEATURES[entry[1].features] or X.columns.tolist()), -entry[0]
+    ))
+    selections = {"best_score": winner, "fewest_within_tolerance": compact}
+    grouped = list(StratifiedGroupKFold(5, shuffle=True, random_state=SEED).split(X, y, groups))
+    for candidate in {c.name: c for c in selections.values()}.values():
+        run(candidate, f"{prefix}_compact_v1_athlete_cv5", grouped)
+        run(candidate, f"{prefix}_compact_v1_test",
+            [(np.arange(len(y)), np.arange(len(y_test)))], holdout=True)
+    summary = {
+        "target": class_names, "tolerance": tolerance,
+        "selection_rule": "Fewest features within 0.005 combined score of five-fold CV leader; tie by score",
+        "selections": {label: {
+            "name": c.name, "features": FEATURES[c.features] or X.columns.tolist(), "params": c.params,
+            "runs": {stage: {"id": run_id, "combined_score": metrics["combined_score"],
+                             "macro_f1": metrics["threshold_metrics"]["Macro average"]["F1"],
+                             "brier": metrics["calibrated_brier"]}
+                     for (name, stage), (run_id, metrics) in saved.items()
+                     if name == c.name and stage.startswith(f"{prefix}_compact_v1_")},
+        } for label, c in selections.items()},
+    }
+    path = PROJECT / "experiments" / f"{prefix}_compact_v1_summary.json"
+    path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", action="store_true", help="merge Healthy and Low Risk into Low Risk")
     replay = parser.add_mutually_exclusive_group()
+    replay.add_argument("--compact", action="store_true", help="compare sparse feature sets, models, and tuning with 3/5-fold CV")
     replay.add_argument("--sweep", action="store_true", help="run 50 XGBoost variations for one target")
     replay.add_argument(
         "--athlete-check", type=int, metavar="RUN_ID",
@@ -157,6 +264,9 @@ def main():
     X, X_test, y, y_test = train_test_split(X, y, test_size=0.3, stratify=y, random_state=SEED)
     if args.binary:
         y, y_test = (y == 2).astype(int), (y_test == 2).astype(int)
+    if args.compact:
+        compact_study(X, y, X_test, y_test, dataset.loc[X.index, "athlete_id"], prefix, class_names)
+        return
     if args.athlete_check is not None or args.retest is not None:
         run_id, stage = (
             (args.retest, f"{prefix}_test") if args.retest is not None

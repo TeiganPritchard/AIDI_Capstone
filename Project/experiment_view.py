@@ -18,6 +18,9 @@ ROUTES = {
     "/dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
     "/predict": ("predict.html", "text/html; charset=utf-8"),
     "/predict.js": ("predict.js", "text/javascript; charset=utf-8"),
+    "/demo": ("demo.html", "text/html; charset=utf-8"),
+    "/demo.css": ("demo.css", "text/css; charset=utf-8"),
+    "/demo.js": ("demo.js", "text/javascript; charset=utf-8"),
 }
 
 
@@ -53,6 +56,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
         elif path == "/api/predict/models":
             from predictor import model_option
             self.send_json([option for run in read_runs() if (option := model_option(run))])
+        elif path == "/api/demo":
+            from demo_predictor import schema
+            self.send_json(schema())
         elif path in ROUTES:
             filename, content_type = ROUTES[path]
             self.respond((ASSETS / filename).read_bytes(), content_type)
@@ -61,6 +67,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlsplit(self.path).path
+        if path in {"/api/demo/predict", "/api/demo/explain"}:
+            self.demo_request(path)
+            return
         if path not in {"/api/predict/load", "/api/predict"}:
             self.send_error(404)
             return
@@ -90,6 +99,27 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
     def send_json(self, data, status=200):
         self.respond(json.dumps(data, allow_nan=False).encode("utf-8"), "application/json; charset=utf-8", status)
+
+    def demo_request(self, path):
+        if self.headers.get_content_type() != "application/json":
+            self.send_json({"error": "Send a JSON request."}, 415)
+            return
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 8192:
+                raise ValueError("Invalid request size.")
+            payload = json.loads(self.rfile.read(size))
+            if not isinstance(payload, dict):
+                raise ValueError("Send a features object.")
+            from demo_predictor import explain, predict
+            result = explain(payload.get("features")) if path.endswith("/explain") else predict(payload.get("features"))
+            self.send_json(result)
+        except (ValueError, OverflowError) as error:
+            self.send_json({"error": str(error)}, 400)
+        except RuntimeError as error:
+            self.send_json({"error": str(error)}, 503)
+        except OSError:
+            self.send_json({"error": "The frozen demo model could not be loaded."}, 500)
 
     def respond(self, body, content_type, status=200):
         self.send_response(status)
